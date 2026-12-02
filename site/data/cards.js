@@ -128,9 +128,9 @@ window.OPERA.cards = {
     {
       id: 'c8',
       q: '只有劇情大綱、演員臨場發揮的戲是什麼？',
-      options: ['幕表戲', '連本大戲', '外台公演', '內台公演'],
-      answer: '幕表戲',
-      explain: '幕表戲（又稱活戲）只有劇情大綱，演員上台後再臨場發揮。'
+      options: ['活戲', '連本大戲', '外台公演', '內台公演'],
+      answer: '活戲',
+      explain: '活戲又稱幕表戲，只有劇情大綱，演員上台後再臨場發揮。'
     },
     {
       id: 'c9',
@@ -253,8 +253,8 @@ window.OPERA.cards = {
     { id: 'q5', image: 'kudan.jpg', imageAlt: '穿白色衣裳、神情哀傷的女性演員', answer: '苦旦' },
     { id: 'q6', image: 'huadan-1.jpg', imageAlt: '穿淺綠色衣裳、手拿手帕、笑容活潑的女性演員', answer: '花旦' },
     { id: 'q7', image: 'sanhua-1.jpg', imageAlt: '頭綁格子布巾、臉上畫著小鬍子、笑著捧著碗的演員', answer: '三花' },
-    { id: 'q8', image: '', imageAlt: '', answer: '三八' },  /* 照片待補 */
+    { id: 'q8', image: 'sanba.jpg', imageAlt: '頭上戴著大花、穿螢光綠外套的演員', answer: '三八' },
     { id: 'q9', image: 'guangong.jpg', imageAlt: '臉上畫著紅色臉譜、留著長黑鬍子的演員', answer: '淨' },
-    { id: 'q10', image: '', imageAlt: '', answer: '龍套' }  /* 照片待補 */
+    { id: 'q10', image: 'qijun.jpg', imageAlt: '穿黑色繡花衣、手拿刀的演員和蹲坐在前面的演員', answer: '龍套' }
   ]
 };

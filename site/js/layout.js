@@ -58,7 +58,9 @@
   });
 
   wrap.appendChild(brand);
-  wrap.appendChild(soundBtn);
+  /* 音效按鈕只放在小遊戲頁（頁面上有 #sound-slot 才放） */
+  var slot = document.getElementById('sound-slot');
+  if (slot) slot.appendChild(soundBtn);
   wrap.appendChild(menuBtn);
   wrap.appendChild(nav);
   header.appendChild(wrap);

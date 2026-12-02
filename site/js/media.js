@@ -14,10 +14,20 @@
     var img = new Image();
     img.className = 'media-img';
     img.alt = alt || '';
+    var pos = fig.getAttribute('data-pos');
+    if (pos) img.style.objectPosition = pos; /* 方格裡裁切時，人物的位置（例如 36% 50%） */
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
     img.onload = function () {
+      var cap = fig.querySelector('figcaption');
+      img.setAttribute('aria-label', '放大照片' + (cap && cap.textContent ? '：' + cap.textContent.trim() : ''));
       if (ph.parentNode) ph.parentNode.replaceChild(img, ph);
     };
-    img.src = 'assets/images/' + file;
+    /* 方格裡先放中等大小的縮圖（載入快、一樣清楚），點開放大時才載入原圖 */
+    var full = 'assets/images/' + file;
+    var inGrid = fig.closest && fig.closest('.card-body') && !fig.classList.contains('media-solo');
+    img.setAttribute('data-full', full);
+    img.src = inGrid ? 'assets/images/thumb/' + file : full;
   }
   O.media = { mountImage: mountImage };
 
@@ -25,6 +35,113 @@
   for (var i = 0; i < figs.length; i++) {
     mountImage(figs[i], figs[i].getAttribute('data-image'), figs[i].getAttribute('data-alt'));
   }
+
+  /* ---------- 相簿排版：卡片裡的照片（一張也一樣）自動排成整齊的一排三個，點一下可放大；加上 media-solo 的照片維持單張大圖 ---------- */
+  function groupPhotos() {
+    var bodies = document.querySelectorAll('.card-body');
+    for (var b = 0; b < bodies.length; b++) {
+      var kids = Array.prototype.slice.call(bodies[b].children);
+      var run = [];
+      var flush = function () {
+        if (run.length >= 1) {
+          var g = O.el('div', { class: 'gallery' });
+          run[0].parentNode.insertBefore(g, run[0]);
+          run.forEach(function (f) { g.appendChild(f); });
+        }
+        run = [];
+      };
+      kids.forEach(function (k) {
+        if (k.matches && k.matches('figure.media[data-image]:not(.media-solo)')) run.push(k);
+        else flush();
+      });
+      flush();
+    }
+  }
+  groupPhotos();
+
+  var lb = null;
+  var lbItems = [];
+  var lbIndex = 0;
+  var lbOpener = null;
+
+  function lbBuild() {
+    var box = O.el('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': '照片放大檢視' });
+    box.hidden = true;
+    var close = O.el('button', { type: 'button', class: 'lb-btn lb-close', 'aria-label': '關閉' }, '✕');
+    var prev = O.el('button', { type: 'button', class: 'lb-btn lb-prev', 'aria-label': '上一張' }, '‹');
+    var next = O.el('button', { type: 'button', class: 'lb-btn lb-next', 'aria-label': '下一張' }, '›');
+    var fig = O.el('figure', { class: 'lb-fig' });
+    var img = O.el('img', { class: 'lb-img', alt: '' });
+    var cap = O.el('figcaption', { class: 'lb-cap' });
+    fig.appendChild(img);
+    fig.appendChild(cap);
+    [fig, close, prev, next].forEach(function (n) { box.appendChild(n); });
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target === fig) lbClose();
+    });
+    close.addEventListener('click', lbClose);
+    prev.addEventListener('click', function () { lbShow(lbIndex - 1); });
+    next.addEventListener('click', function () { lbShow(lbIndex + 1); });
+    document.body.appendChild(box);
+    return { box: box, img: img, cap: cap, prev: prev, next: next, close: close };
+  }
+
+  function lbShow(i) {
+    var n = lbItems.length;
+    lbIndex = (i + n) % n;
+    var it = lbItems[lbIndex];
+    lb.img.src = it.src;
+    lb.img.alt = it.alt;
+    lb.cap.textContent = (it.caption ? it.caption + '　' : '') + (n > 1 ? (lbIndex + 1) + ' / ' + n : '');
+    lb.prev.hidden = lb.next.hidden = n < 2;
+  }
+
+  function lbOpen(img) {
+    if (!lb) lb = lbBuild();
+    var group = img.closest('.gallery, .photo-row');
+    var imgs = group ? group.querySelectorAll('.media-img') : [img];
+    lbItems = Array.prototype.map.call(imgs, function (el) {
+      var cap = el.parentNode.querySelector('figcaption');
+      return { el: el, src: el.getAttribute('data-full') || el.currentSrc || el.src, alt: el.alt, caption: cap ? cap.textContent.trim() : '' };
+    });
+    var start = 0;
+    lbItems.forEach(function (it, k) { if (it.el === img) start = k; });
+    lbOpener = img;
+    lb.box.hidden = false;
+    document.body.classList.add('lb-open');
+    lbShow(start);
+    lb.close.focus();
+  }
+
+  function lbClose() {
+    if (!lb || lb.box.hidden) return;
+    lb.box.hidden = true;
+    document.body.classList.remove('lb-open');
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('media-img')) lbOpen(t);
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (lb && !lb.box.hidden) {
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+      else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+      else if (e.key === 'Tab') {
+        /* 焦點留在放大視窗裡 */
+        var btns = Array.prototype.filter.call(lb.box.querySelectorAll('button'), function (x) { return !x.hidden; });
+        var first = btns[0], last = btns[btns.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    } else if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('media-img')) {
+      e.preventDefault();
+      lbOpen(t);
+    }
+  });
 
   /* ---------- YouTube ---------- */
   var ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
@@ -97,12 +214,11 @@
     var frame = document.getElementById('intro-frame');
     var controls = document.getElementById('intro-controls');
     var playBtn = document.getElementById('intro-play');
-    var soundBtn = document.getElementById('intro-sound');
     var ph = frame.querySelector('.ph');
 
     var v = document.createElement('video');
     v.className = 'intro-video';
-    v.muted = true;
+    v.muted = true; /* 片頭沒有聲音 */
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
     v.preload = 'metadata';
@@ -111,8 +227,6 @@
 
     function renderButtons() {
       playBtn.textContent = v.paused ? '播放' : '暫停';
-      soundBtn.textContent = v.muted ? '開聲音' : '關聲音';
-      soundBtn.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
     }
 
     v.addEventListener('loadedmetadata', function () {
@@ -125,7 +239,7 @@
         if (p && p.catch) p.catch(function () {});
       }
     });
-    ['play', 'pause', 'ended', 'volumechange'].forEach(function (ev) {
+    ['play', 'pause', 'ended'].forEach(function (ev) {
       v.addEventListener(ev, renderButtons);
     });
     /* 載入失敗：維持預留框，不顯示控制按鈕 */
@@ -140,9 +254,6 @@
       } else {
         v.pause();
       }
-    });
-    soundBtn.addEventListener('click', function () {
-      v.muted = !v.muted;
     });
 
     v.src = 'assets/video/intro.mp4';

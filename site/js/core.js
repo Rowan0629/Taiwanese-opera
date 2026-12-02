@@ -47,6 +47,7 @@
     { id: 'music', name: '經典四大曲調', nav: '曲調', href: 'music.html' },
     { id: 'costume', name: '服裝道具', nav: '服裝道具', href: 'costume.html' },
     { id: 'backstage', name: '後台秘辛', nav: '後台秘辛', href: 'backstage.html' },
+    { id: 'clips', name: '演出片段', nav: '演出片段', href: 'clips.html' },
     { id: 'games', name: '小遊戲', nav: '小遊戲', href: 'games.html' }
   ];
 

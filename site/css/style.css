@@ -120,6 +120,10 @@ a:hover {
   cursor: pointer;
 }
 
+.sound-slot {
+  margin: 0 0 16px;
+}
+
 .sound-btn[aria-pressed='true'] {
   background: var(--red);
   border-color: var(--red);
@@ -317,6 +321,174 @@ p {
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top;
+}
+
+/* ---------- 相簿：卡片裡所有照片都用同一種排法 ----------
+   一排三個、大小一致、不足一排時置中，留白多一點；點一下放大 */
+.gallery {
+  --gap: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px var(--gap);
+  margin: 26px 0 8px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--line);
+}
+
+/* 大圖後面接的小圖不加虛線（例如戲神） */
+.media-solo + .gallery {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 28px;
+}
+
+.gallery .media {
+  margin: 0;
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  min-width: 0;
+}
+
+/* 手機太窄時才改成一排兩個 */
+@media (max-width: 479px) {
+  .gallery {
+    --gap: 14px;
+    gap: 24px var(--gap);
+  }
+  .gallery .media {
+    flex-basis: calc((100% - var(--gap)) / 2);
+  }
+}
+
+.gallery .media figcaption {
+  padding-top: 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.gallery .media-natural .media-img,
+.gallery .media-natural.media-small .media-img,
+.gallery .ph {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(35, 31, 28, 0.12);
+}
+
+.media-img[role='button'] {
+  cursor: zoom-in;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.media-img[role='button']:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(35, 31, 28, 0.25);
+}
+
+.media-img[role='button']:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* 放大檢視 */
+body.lb-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 8, 10, 0.92);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lb-fig {
+  margin: 0;
+  max-width: calc(100% - 120px);
+  text-align: center;
+}
+
+.lb-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 120px);
+  margin: 0 auto;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.lb-cap {
+  color: #fff;
+  padding-top: 12px;
+  font-size: 1rem;
+}
+
+.lb-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lb-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.lb-btn[hidden] {
+  display: none;
+}
+
+.lb-close {
+  top: 16px;
+  right: 16px;
+  font-size: 1.2rem;
+}
+
+.lb-prev,
+.lb-next {
+  top: 50%;
+  margin-top: -24px;
+}
+
+.lb-prev {
+  left: 12px;
+}
+
+.lb-next {
+  right: 12px;
+}
+
+@media (max-width: 520px) {
+  .lb-fig {
+    max-width: 100%;
+  }
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 16px;
+    margin-top: 0;
+  }
 }
 
 .ph {
@@ -612,27 +784,39 @@ p {
 }
 
 /* ---------- 首頁 ---------- */
+/* 片頭動畫：置中的橫幅，貼在導覽列正下方。沒有邊框、直角 */
 .intro {
-  margin-bottom: 28px;
-}
-
-.intro-frame {
-  background: var(--ink);
-  border-radius: var(--radius);
-  overflow: hidden;
+  position: relative;
+  width: min(100%, 880px);
+  margin: 8px auto 0;
 }
 
 .intro-video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #000;
+  object-fit: cover;
+  background: transparent;
 }
 
+.intro .ph-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* 播放／暫停按鈕：浮在橫幅右下角 */
 .intro-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+}
+
+.intro-controls[hidden] {
+  display: none;
 }
 
 .btn,
@@ -650,6 +834,19 @@ p {
 .btn:hover,
 .intro-controls button:hover {
   background: var(--red-dark);
+}
+
+.intro-controls button {
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+  background: rgba(20, 5, 8, 0.72);
+  border-color: rgba(232, 211, 140, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.intro-controls button:hover {
+  background: var(--red);
 }
 
 .btn.secondary {

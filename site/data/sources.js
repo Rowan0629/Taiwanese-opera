@@ -88,7 +88,7 @@ window.OPERA.sources = [
     accessDate: '2026-11-17',
     license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
     units: ['music'],
-    note: ''
+    note: '戲名應為《林則徐斬子》，「斷子」是影片原標題的寫法，這裡照原標題引用。'
   },
   {
     id: 'yt-qizidiao-yizei',
@@ -131,7 +131,7 @@ window.OPERA.sources = [
     url: '',
     accessDate: '2026-11-18',
     license: '待核對：各照片的攝影者與授權方式尚未逐張確認',
-    units: ['performance', 'roles', 'xianxi', 'costume', 'backstage', 'games'],
+    units: ['home', 'performance', 'roles', 'xianxi', 'costume', 'backstage', 'games'],
     note: '待核對：公開使用前，請向攝影者確認同意；能逐張補上拍攝者與來源更好。'
   },
   {
@@ -144,6 +144,94 @@ window.OPERA.sources = [
     license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
     units: ['music'],
     note: '放在「文場與武場」卡片。影片標題為雜唸調唱腔，用來呈現文武場演奏。'
+  },
+  {
+    id: 'yt-clip-shuangjunmiao',
+    type: 'text',
+    title: '19/21 春美歌劇團 夜戲 雙君廟 國曆115/7/14',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/watch?v=d8g0UAJecmg',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁，戲名《雙君廟》、武戲片段。演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-clip-full-1',
+    type: 'text',
+    title: '春美歌劇團 夜戲 雙君廟 國曆115/7/14',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLCLbMEpqvwCY',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-clip-full-2',
+    type: 'text',
+    title: '春美歌劇團 夜戲 愛情追追追 國曆115/7/16',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLNEZdvW0eC4k',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-clip-full-3',
+    type: 'text',
+    title: '春美歌劇團 夜戲 義賊與千金 國曆115/7/17',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLKxrOxdvc-4s',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-clip-full-4',
+    type: 'text',
+    title: '春美歌劇團 夜戲 九尾狐 國曆115/7/18',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLKVBqM6kibWs',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-clip-full-5',
+    type: 'text',
+    title: '春美歌劇團 夜戲 林則徐斬子 國曆115/7/19',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLN-CObkXOHsc',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-clip-full-6',
+    type: 'text',
+    title: '春美歌劇團 夜戲 暗光鳥 國曆115/7/20',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLSOU-eQvNM5Q',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-clip-full-7',
+    type: 'text',
+    title: '春美歌劇團 夜戲 真假皇后 國曆115/7/21',
+    author: '雙北歌仔戲分享（YouTube 頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLHgECi-xADsY',
+    accessDate: '2026-12-02',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['clips'],
+    note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
   },
   {
     id: 'arte-lesson',

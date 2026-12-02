@@ -43,7 +43,7 @@
   /* 參考資料頁 */
   var box = document.getElementById('all-sources');
   if (box) {
-    O.units.forEach(function (u) {
+    O.units.concat([{ id: 'home', name: '首頁（片頭動畫）' }]).forEach(function (u) {
       var items = all.filter(function (s) {
         return s.units.indexOf(u.id) !== -1;
       });
