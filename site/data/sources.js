@@ -137,13 +137,13 @@ window.OPERA.sources = [
   {
     id: 'yt-wuchang-linyukai',
     type: 'text',
-    title: '歌仔戲唱腔【七字調】',
+    title: '歌仔戲唱腔《雜唸調》蘭陽戲劇團《錯配姻緣》',
     author: '林郁鎧（YouTube 頻道）',
-    url: 'https://www.youtube.com/watch?v=NHGjw2gHVxU',
+    url: 'https://www.youtube.com/watch?v=cjtZi7UmZPo',
     accessDate: '2026-11-18',
     license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
     units: ['music'],
-    note: '放在「文場與武場」卡片。影片標題為七字調唱腔，畫面內容為武場。'
+    note: '放在「文場與武場」卡片。影片標題為雜唸調唱腔，用來呈現文武場演奏。'
   },
   {
     id: 'arte-lesson',
