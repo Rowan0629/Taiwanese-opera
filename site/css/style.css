@@ -26,6 +26,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  font-size: 112.5%; /* 全站字體放大一些（所有 rem 一起放大 12.5%） */
 }
 
 body {
@@ -181,9 +182,9 @@ a:hover {
     gap: 2px;
   }
   .site-nav a {
-    padding: 0 10px;
+    padding: 0 7px;
     background: transparent;
-    font-size: 0.9375rem;
+    font-size: 0.85rem;
   }
   .site-nav a:hover {
     background: var(--gold-soft);
@@ -784,26 +785,29 @@ body.lb-open {
 }
 
 /* ---------- 首頁 ---------- */
-/* 片頭動畫：置中的橫幅，貼在導覽列正下方。沒有邊框、直角 */
+/* 片頭動畫：滿版橫幅（約 8:3），貼在導覽列正下方，沒有邊框、直角 */
 .intro {
   position: relative;
-  width: min(100%, 880px);
-  margin: 8px auto 0;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  background: #0b0809;
 }
 
 .intro-video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 8 / 3;
   object-fit: cover;
-  background: transparent;
+  background: #0b0809;
 }
 
 .intro .ph-video {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 8 / 3;
   border-radius: 0;
-  background: transparent;
+  background: #0b0809;
+  color: #d8c9a8;
 }
 
 /* 播放／暫停按鈕：浮在橫幅右下角 */
