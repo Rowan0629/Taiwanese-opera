@@ -234,6 +234,28 @@ window.OPERA.sources = [
     note: '放在「演出片段」頁的整齣演出。這是 YouTube 播放清單，演出團體與日期取自影片標題。'
   },
   {
+    id: 'yt-sanxian-1',
+    type: 'text',
+    title: '115.07.19. 春美歌劇團 三仙會 1',
+    author: '傳藝小站（YouTube 頻道）',
+    url: 'https://www.youtube.com/watch?v=NkY_J2fJyuQ',
+    accessDate: '2026-12-03',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['xianxi'],
+    note: '放在「扮仙儀式」頁的三仙會卡片（上半段）。演出團體與日期取自影片標題。'
+  },
+  {
+    id: 'yt-sanxian-2',
+    type: 'text',
+    title: '115.07.19. 春美歌劇團 三仙會 2',
+    author: '傳藝小站（YouTube 頻道）',
+    url: 'https://www.youtube.com/watch?v=e1Q5UqpqQb8',
+    accessDate: '2026-12-03',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['xianxi'],
+    note: '放在「扮仙儀式」頁的三仙會卡片（下半段）。演出團體與日期取自影片標題。'
+  },
+  {
     id: 'arte-lesson',
     type: 'text',
     title: '戲曲教案（一桌二椅與常用道具）',

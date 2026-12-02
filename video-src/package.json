@@ -5,7 +5,7 @@
   "description": "歌仔戲小百科首頁片頭動畫（Remotion）。輸出的 mp4 放到 ../site/assets/video/",
   "scripts": {
     "studio": "remotion studio src/index.jsx",
-    "still": "remotion still src/index.jsx Intro ../site/assets/video/intro-poster.jpg --frame=75 --image-format=jpeg --jpeg-quality=88 --scale=1.5 --timeout=180000",
+    "still": "remotion still src/index.jsx Intro ../site/assets/video/intro-poster.jpg --frame=140 --image-format=jpeg --jpeg-quality=88 --scale=1.5 --timeout=180000",
     "render": "remotion render src/index.jsx Intro ../site/assets/video/intro.mp4 --codec=h264 --crf=24 --muted --scale=1.5 --timeout=180000"
   },
   "dependencies": {
