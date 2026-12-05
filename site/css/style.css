@@ -26,7 +26,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  font-size: 112.5%; /* 全站字體放大一些（所有 rem 一起放大 12.5%） */
+  font-size: 125%; /* 全站字體放大（所有 rem 一起放大 25%） */
 }
 
 body {
@@ -184,7 +184,7 @@ a:hover {
   .site-nav a {
     padding: 0 7px;
     background: transparent;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
   }
   .site-nav a:hover {
     background: var(--gold-soft);
