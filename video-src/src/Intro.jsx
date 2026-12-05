@@ -41,7 +41,7 @@ const Scene = ({ children, fadeIn = OVERLAP }) => {
    patches：要遮住的小區塊（例如照片裡紙條上的人名），單位是原圖像素；
    需要同時給 box（格子大小）和 img（原圖大小），遮罩會跟著照片一起推近。 */
 const parsePos = (pos) => pos.split(' ').map((v) => parseFloat(v) / 100);
-const Shot = ({ name, dur, zoom = [1.0, 1.08], pos = '50% 30%', style, patches, box, img }) => {
+const Shot = ({ name, dur, zoom = [1.0, 1.08], pos = '50% 30%', style, patches, box, img, filter = 'contrast(1.05) saturate(1.04)' }) => {
   const f = useCurrentFrame();
   const sc = interpolate(f, [0, dur], zoom, clamp);
   if (patches && box && img) {
@@ -62,7 +62,7 @@ const Shot = ({ name, dur, zoom = [1.0, 1.08], pos = '50% 30%', style, patches, 
   }
   return (
     <div style={{ position: 'absolute', overflow: 'hidden', ...style }}>
-      <Img src={photo(name)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${sc})`, filter: 'contrast(1.05) saturate(1.04)' }} />
+      <Img src={photo(name)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${sc})`, filter }} />
     </div>
   );
 };
@@ -99,19 +99,18 @@ const Finish = () => {
   );
 };
 
-/* ---------- 紅金相框（沿用第一版）：照片完整放進框裡，不硬切人臉 ---------- */
+/* ---------- 照片格：沒有框線，只留一點陰影；照片比例接近原圖，不硬切人臉 ---------- */
 const Corner = ({ pos }) => (
   <div style={{ position: 'absolute', width: 12, height: 12, background: GOLD, border: '2px solid #7d6428', transform: 'rotate(45deg)', ...pos }} />
 );
-const GoldFrame = ({ style, children }) => (
-  <div style={{ position: 'absolute', background: '#0d0305', boxShadow: '0 0 0 2px #b09245, 0 0 0 5px #3a0a12, 0 0 0 6px #e8d38c, 0 18px 40px rgba(0,0,0,0.65), 0 0 40px rgba(232,211,140,0.16)', ...style }}>
+const GoldFrame = ({ style, children, gold = false }) => (
+  <div style={{ position: 'absolute', background: '#0d0305', boxShadow: gold ? '0 0 0 2px #b09245, 0 0 0 5px #3a0a12, 0 0 0 6px #e8d38c, 0 18px 40px rgba(0,0,0,0.65), 0 0 40px rgba(232,211,140,0.16)' : '0 18px 40px rgba(0,0,0,0.6)', ...style }}>
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>{children}</div>
-    <Corner pos={{ left: -7, top: -7 }} /><Corner pos={{ right: -7, top: -7 }} />
-    <Corner pos={{ left: -7, bottom: -7 }} /><Corner pos={{ right: -7, bottom: -7 }} />
+    {gold && <><Corner pos={{ left: -7, top: -7 }} /><Corner pos={{ right: -7, top: -7 }} /><Corner pos={{ left: -7, bottom: -7 }} /><Corner pos={{ right: -7, bottom: -7 }} /></>}
   </div>
 );
-const Cap = ({ children }) => (
-  <div style={{ position: 'absolute', left: 10, bottom: 10, background: 'rgba(40,6,14,0.85)', border: '1px solid #b59a4a', color: '#efe3bd', fontSize: 18, fontWeight: 500, letterSpacing: '0.18em', padding: '2px 10px 2px 13px', borderRadius: 3 }}>{children}</div>
+const Cap = ({ children, gold = false }) => (
+  <div style={{ position: 'absolute', left: 10, bottom: 10, background: gold ? 'rgba(40,6,14,0.85)' : 'rgba(30,6,12,0.8)', border: gold ? '1px solid #b59a4a' : 'none', color: gold ? '#efe3bd' : '#f6efe3', fontSize: 18, fontWeight: 500, letterSpacing: '0.18em', padding: '2px 10px 2px 13px', borderRadius: 3 }}>{children}</div>
 );
 /* 框景場景的底：黑色加一點很淡的暗紅聚光 */
 const Glow = () => (
@@ -138,24 +137,36 @@ const Title = () => {
 
 /* 2. 民戲、外台、劇場：三張舞台照一張一張放，滿版慢慢推近，下方一行字幕 */
 const STAGES = [
-  ['minxi.jpg', '從宜蘭的空地小戲出發', '50% 58%', [1.0, 1.1]],
-  ['waitai.jpg', '一路唱進廟口、戲院', '50% 38%', [1.1, 1.0]],
-  ['theater.jpg', '走上大劇場', '50% 45%', [1.0, 1.1]],
+  // 民戲：夜裡舞台燈太亮，畫面調暗一點、對比放低，讓舞台上的花色看得出來
+  { img: 'minxi.jpg', text: '從宜蘭的空地小戲出發', pos: '50% 58%', zoom: [1.0, 1.1], filter: 'brightness(0.68) contrast(0.92) saturate(0.88)' },
+  // 外台：原檔只有 1080×810，滿版會稍微軟，推近幅度壓小一點，免得更糊
+  { img: 'waitai.jpg', text: '一路唱進廟口、戲院', pos: '50% 38%', zoom: [1.0, 1.03] },
+  { img: 'theater.jpg', text: '走上大劇場', pos: '50% 45%', zoom: [1.0, 1.1] },
 ];
 const Origin = () => {
   const per = s(2.4);
   return (
     <>
-      {STAGES.map(([img, text, pos, zoom], i) => (
+      {STAGES.map(({ img, text, pos, zoom, filter, panel }, i) => (
         <Sequence key={img} from={i * per} durationInFrames={per + (i < 2 ? OVERLAP : 0)}>
-          <Scene><Shot name={img} dur={per + OVERLAP} zoom={zoom} pos={pos} style={{ inset: 0 }} /><Shade /><Sub>{text}</Sub></Scene>
+          <Scene>
+            {panel ? (
+              <>
+                <Shot name={img} dur={per + OVERLAP} zoom={[1.25, 1.25]} pos="50% 50%" style={{ inset: 0 }} filter="blur(28px) brightness(0.5) saturate(1.1)" />
+                <Shot name={img} dur={per + OVERLAP} zoom={zoom} pos={pos} style={{ left: 320, top: 0, width: 640, height: 480 }} />
+              </>
+            ) : (
+              <Shot name={img} dur={per + OVERLAP} zoom={zoom} pos={pos} style={{ inset: 0 }} {...(filter ? { filter } : {})} />
+            )}
+            <Shade /><Sub>{text}</Sub>
+          </Scene>
         </Sequence>
       ))}
     </>
   );
 };
 
-/* 3. 生旦淨丑：中間一個大字，左右各一個金框（3:4，接近原照片比例） */
+/* 3. 生旦淨丑：中間一個大字，左右各一張照片（3:4，接近原照片比例），不加框 */
 const ROLES = [
   { ch: '生', note: '男性角色', shots: [['wensheng.jpg', '文生', '50% 16%'], ['wusheng-1.jpg', '武生', '50% 22%']] },
   { ch: '旦', note: '女性角色', shots: [['xiaodan.jpg', '千金小姐', '50% 14%'], ['huadan-2.jpg', '花旦', '50% 16%']] },
@@ -177,9 +188,9 @@ const Role = ({ ch, note, shots, dur }) => {
         const p = fade(f, 6 + i * 8, 26 + i * 8);
         const wu = img === 'wusheng-1.jpg';
         return (
-          <GoldFrame key={img} style={{ left: RF.xs[i], top: RF.top, width: RF.w, height: RF.h, opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
+          <GoldFrame gold key={img} style={{ left: RF.xs[i], top: RF.top, width: RF.w, height: RF.h, opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
             <Shot name={img} dur={dur} zoom={[1.0, 1.07]} pos={pos} style={{ inset: 0 }} {...(wu ? { patches: WUSHENG_PATCHES, box: [RF.w, RF.h], img: [1366, 2048] } : {})} />
-            <Cap>{label}</Cap>
+            <Cap gold>{label}</Cap>
           </GoldFrame>
         );
       })}
