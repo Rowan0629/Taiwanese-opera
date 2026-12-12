@@ -13,7 +13,7 @@
 
   function renderItem(s) {
     var li = O.el('li');
-    li.appendChild(O.el('span', { class: 'tag' }, s.type === 'image' ? '圖片' : '文字'));
+    li.appendChild(O.el('span', { class: 'tag' }, { image: '圖片', video: '影片' }[s.type] || '文字'));
     li.appendChild(document.createTextNode(' ' + s.author + '〈' + s.title + '〉。'));
     if (s.url) {
       li.appendChild(document.createTextNode(' '));

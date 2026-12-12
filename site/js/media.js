@@ -1,6 +1,6 @@
 /* 圖片與影片的「預留圖」切換：
    - <figure class="media" data-image="檔名" data-alt="替代文字">：檔案存在就換成真圖，否則維持預留圖
-   - <div class="video-slot" data-youtube="影片代號">：沒有代號顯示預留框；有代號則顯示「播放」按鈕，
+   - <div class="video-slot" data-youtube="影片代號" data-start="開始秒數（可省略）">：沒有代號顯示預留框；有代號則顯示「播放」按鈕，
      按了才載入 YouTube（一次只會有一支）
    - <section id="intro">：首頁片頭動畫，intro.mp4 存在才顯示 */
 (function () {
@@ -176,9 +176,12 @@
 
   function load(slot, id, title) {
     slot.textContent = '';
+    /* data-start：從影片的第幾秒開始播（只接受整數） */
+    var start = parseInt(slot.getAttribute('data-start'), 10);
+    var startQ = start > 0 ? '&start=' + start : '';
     var frame = O.el('iframe', {
       class: 'video-frame',
-      src: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1',
+      src: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1' + startQ,
       title: title,
       loading: 'lazy',
       allow: 'accelerometer; autoplay; encrypted-media; picture-in-picture',
@@ -189,7 +192,7 @@
     var p = O.el('p', { class: 'video-fallback' });
     p.appendChild(document.createTextNode('影片無法播放？ '));
     p.appendChild(O.el('a', {
-      href: 'https://www.youtube.com/watch?v=' + id,
+      href: 'https://www.youtube.com/watch?v=' + id + (start > 0 ? '&t=' + start + 's' : ''),
       target: '_blank',
       rel: 'noopener noreferrer'
     }, '到 YouTube 觀看'));

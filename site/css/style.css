@@ -243,6 +243,11 @@ p {
   margin: 0 0 12px;
 }
 
+/* 一句話分成幾段時，換行只發生在段與段之間，不會把「生、旦、淨、丑」拆開 */
+.keep {
+  display: inline-block;
+}
+
 .divider {
   text-align: center;
   color: var(--gold);
@@ -765,7 +770,7 @@ body.lb-open {
 .source-list .note {
   display: block;
   font-size: 0.8125rem;
-  color: var(--bad);
+  color: var(--muted);
 }
 
 /* ---------- 頁尾 ---------- */

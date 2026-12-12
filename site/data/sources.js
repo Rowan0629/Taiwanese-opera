@@ -1,18 +1,7 @@
 /* 出處清單：整站只維護這一份。
-   欄位：id、type(text/image)、title、author、url、accessDate、license、units、note */
+   欄位：id、type(text/image/video)、title、author、url、accessDate、license、units、note */
 window.OPERA = window.OPERA || {};
 window.OPERA.sources = [
-  {
-    id: 'wiki-gezai',
-    type: 'text',
-    title: '歌仔戲',
-    author: '維基百科',
-    url: 'https://zh.wikipedia.org/wiki/歌仔戲',
-    accessDate: '2026-11-14',
-    license: 'CC BY-SA 4.0（文字內容）',
-    units: ['history', 'performance', 'roles', 'music', 'costume', 'backstage'],
-    note: '部分細節（年代）頁面引自書籍與論文，維基百科本身並非定論，請再核對。'
-  },
   {
     id: 'chi-2016',
     type: 'text',
@@ -33,7 +22,7 @@ window.OPERA.sources = [
     accessDate: '2026-11-14',
     license: '政府機關公開資料',
     units: ['xianxi'],
-    note: '待核對：撰寫時只看到搜尋結果的摘要，無法開啟全文，文件標題也待確認。'
+    note: ''
   },
   {
     id: 'wang-backstage',
@@ -44,7 +33,7 @@ window.OPERA.sources = [
     accessDate: '2026-11-14',
     license: '部落格文章（只摘述重點，未轉載全文）',
     units: ['backstage', 'costume'],
-    note: '待核對：部落格與民間說法，各劇團習慣不同，非學術文獻。'
+    note: ''
   },
   {
     id: 'chinatimes-tiandu',
@@ -55,7 +44,7 @@ window.OPERA.sources = [
     accessDate: '2026-11-14',
     license: '新聞報導（只摘述重點）',
     units: ['backstage'],
-    note: '待核對：撰寫時只看到搜尋結果的摘要，無法開啟全文。'
+    note: ''
   },
   {
     id: 'bella-costume',
@@ -66,7 +55,7 @@ window.OPERA.sources = [
     accessDate: '2026-11-14',
     license: '新聞報導（只摘述重點）',
     units: ['costume'],
-    note: '待核對：撰寫時只看到搜尋結果的摘要，標題為暫擬。'
+    note: ''
   },
   {
     id: 'tcmb-zhezi',
@@ -81,7 +70,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-duma-linzexu',
-    type: 'text',
+    type: 'video',
     title: '115.07.19-台北~春美歌劇團 林則徐斷子（都馬調）',
     author: '傳統戲曲-歌仔戲（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=pXdh_B83Xmg',
@@ -92,7 +81,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-qizidiao-yizei',
-    type: 'text',
+    type: 'video',
     title: '115.07.17-台北~春美歌劇團 義賊與千金（七字調/七字白）',
     author: '傳統戲曲-歌仔戲（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=7e1oNqdJvQY',
@@ -103,7 +92,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-jianghudiao-guochunmei',
-    type: 'text',
+    type: 'video',
     title: '郭春美《江湖調》',
     author: '愛看瓜戲（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=rsqd3IWgF_U',
@@ -114,7 +103,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-zanianzi-dusanchun',
-    type: 'text',
+    type: 'video',
     title: '114.12.29-台北~春美歌劇團 杜三春活捉負心漢顏世玉（片段18：都馬調接雜唸調接七字白）',
     author: '傳統戲曲-歌仔戲（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=Shbtdw8rmOE&t=257s',
@@ -124,19 +113,30 @@ window.OPERA.sources = [
     note: '雜念調的片段為影片 4 分 17 秒至 5 分 19 秒。'
   },
   {
-    id: 'photos-troupe',
+    id: 'photos-chunmei',
     type: 'image',
-    title: '歌仔戲演出與後台照片（演員、扮仙角色、戲服、舞台、後台）',
-    author: '劇團成員拍攝、戲迷拍攝與粉絲專頁提供（部分照片浮水印標示攝影者 TZU YI、Allison Qian，部分照片有「唱歌仔欸 嘉誼」標記）',
+    title: '演出與後台照片（演員、扮仙角色、戲服、舞台、後台）',
+    author: '春美歌劇團。攝影者（照片浮水印標示）：TZU YI、Allison Qian、唱歌仔欸 嘉誼',
     url: '',
     accessDate: '2026-11-18',
-    license: '待核對：各照片的攝影者與授權方式尚未逐張確認',
+    license: '',
     units: ['home', 'performance', 'roles', 'xianxi', 'costume', 'backstage', 'games'],
-    note: '待核對：公開使用前，請向攝影者確認同意；能逐張補上拍攝者與來源更好。'
+    note: '本站照片除了薪傳歌仔戲團（大靠、水袖）和網路圖片（跳加官、落地掃）之外，都取自春美歌劇團的演出與後台，由劇團成員拍攝、戲迷拍攝與粉絲專頁提供。'
+  },
+  {
+    id: 'photos-xinchuan',
+    type: 'image',
+    title: '大靠、水袖照片（照片檔名 大靠.jpg、水袖.jpg，現為 dakao.jpg、shuixiu.jpg）',
+    author: '薪傳歌仔戲團',
+    url: '',
+    accessDate: '2026-12-12',
+    license: '',
+    units: ['costume'],
+    note: '放在「戲服與道具」頁的「大靠」與「水袖」卡片，本站取自薪傳歌仔戲團的只有這兩張。'
   },
   {
     id: 'yt-wuchang-linyukai',
-    type: 'text',
+    type: 'video',
     title: '歌仔戲唱腔《雜唸調》蘭陽戲劇團《錯配姻緣》',
     author: '林郁鎧（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=cjtZi7UmZPo',
@@ -147,7 +147,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-shuangjunmiao',
-    type: 'text',
+    type: 'video',
     title: '19/21 春美歌劇團 夜戲 雙君廟 國曆115/7/14',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=d8g0UAJecmg',
@@ -158,7 +158,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-full-1',
-    type: 'text',
+    type: 'video',
     title: '春美歌劇團 夜戲 雙君廟 國曆115/7/14',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/playlist?list=PLCLbMEpqvwCY',
@@ -169,7 +169,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-full-2',
-    type: 'text',
+    type: 'video',
     title: '春美歌劇團 夜戲 愛情追追追 國曆115/7/16',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/playlist?list=PLNEZdvW0eC4k',
@@ -180,7 +180,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-full-3',
-    type: 'text',
+    type: 'video',
     title: '春美歌劇團 夜戲 義賊與千金 國曆115/7/17',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/playlist?list=PLKxrOxdvc-4s',
@@ -191,7 +191,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-full-4',
-    type: 'text',
+    type: 'video',
     title: '春美歌劇團 夜戲 九尾狐 國曆115/7/18',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/playlist?list=PLKVBqM6kibWs',
@@ -202,7 +202,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-full-5',
-    type: 'text',
+    type: 'video',
     title: '春美歌劇團 夜戲 林則徐斬子 國曆115/7/19',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/playlist?list=PLN-CObkXOHsc',
@@ -213,7 +213,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-full-6',
-    type: 'text',
+    type: 'video',
     title: '春美歌劇團 夜戲 暗光鳥 國曆115/7/20',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/playlist?list=PLSOU-eQvNM5Q',
@@ -224,7 +224,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-clip-full-7',
-    type: 'text',
+    type: 'video',
     title: '春美歌劇團 夜戲 真假皇后 國曆115/7/21',
     author: '雙北歌仔戲分享（YouTube 頻道）',
     url: 'https://www.youtube.com/playlist?list=PLHgECi-xADsY',
@@ -235,7 +235,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-sanxian-1',
-    type: 'text',
+    type: 'video',
     title: '115.07.19. 春美歌劇團 三仙會 1',
     author: '傳藝小站（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=NkY_J2fJyuQ',
@@ -246,7 +246,7 @@ window.OPERA.sources = [
   },
   {
     id: 'yt-sanxian-2',
-    type: 'text',
+    type: 'video',
     title: '115.07.19. 春美歌劇團 三仙會 2',
     author: '傳藝小站（YouTube 頻道）',
     url: 'https://www.youtube.com/watch?v=e1Q5UqpqQb8',
@@ -264,7 +264,7 @@ window.OPERA.sources = [
     accessDate: '2026-12-03',
     license: '作者自述，非文獻出處',
     units: ['music'],
-    note: '「成千上百首的變調仔」「都馬散板、都馬搖板、都馬流水、十一字都馬」等說法，來自作者自己的經驗，沒有對應的書面來源，之後如找到文獻可補上。'
+    note: '「成千上百首的變調仔」「都馬散板、都馬搖板、都馬流水、十一字都馬」等說法，來自作者自己的學習與演出經驗。'
   },
   {
     id: 'exp-backstage',
@@ -275,18 +275,40 @@ window.OPERA.sources = [
     accessDate: '2026-12-05',
     license: '作者自述，非文獻出處',
     units: ['backstage'],
-    note: '「田都元帥的額頭上會有毛蟹圖騰」來自作者自己的經驗，沒有對應的書面來源，之後如找到文獻可補上。'
+    note: '「田都元帥的額頭上會有毛蟹圖騰」來自作者自己的學習與演出經驗。'
   },
   {
     id: 'photo-jiaguan',
     type: 'image',
     title: '跳加官（照片檔名 400px-跳加官.jpg）',
-    author: '待確認（檔名像是維基百科或維基共享資源的縮圖）',
+    author: '網路圖片',
     url: '',
     accessDate: '2026-12-05',
-    license: '待核對：作者與授權方式尚未確認',
+    license: '',
     units: ['backstage'],
-    note: '放在「後台秘辛」頁「拿加冠面不可以講話」的卡片。照片來自網路，作者將自行查找原始來源，找到後請補上網址、攝影者與授權。'
+    note: '放在「後台秘辛」頁「拿加冠面不可以講話」的卡片，照片來自網路。'
+  },
+  {
+    id: 'photo-luodisao',
+    type: 'image',
+    title: '福爾摩沙音樂之旅-歌仔戲（落地掃照片）',
+    author: 'Elaine Lei（吉寶 JIBAO 教材頁面作者）',
+    url: 'https://jibaoviewer.com/project/5779dbf754ab13c638756aa5',
+    accessDate: '2026-12-12',
+    license: '',
+    units: ['history'],
+    note: '放在「起源與歷史」頁「從落地掃開始」的卡片。教材頁面列出的資料來源是明華園戲劇團的「話說歌仔 戲往開來」與 taiwan123 的「關於歌仔戲」。'
+  },
+  {
+    id: 'yt-mabian',
+    type: 'video',
+    title: '{陸豪說演戲書2} 歌仔戲《王寶釧》－別窯',
+    author: '趨勢教育基金會 TRENDFD（YouTube 頻道）',
+    url: 'https://www.youtube.com/watch?v=sRnnMOPN8jQ&t=1477s',
+    accessDate: '2026-12-12',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['costume'],
+    note: '放在「戲服與道具」頁的馬鞭卡片，從第 1477 秒（24 分 37 秒）開始播放。影片標題與頻道名稱取自 YouTube。'
   },
   {
     id: 'arte-lesson',
@@ -297,6 +319,6 @@ window.OPERA.sources = [
     accessDate: '2026-11-14',
     license: '政府機關公開資料',
     units: ['costume'],
-    note: '待核對：撰寫時只看到搜尋結果的摘要，無法開啟全文，文件標題待確認。'
+    note: ''
   }
 ];
