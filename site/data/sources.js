@@ -311,6 +311,17 @@ window.OPERA.sources = [
     note: '放在「戲服與道具」頁的馬鞭卡片，從第 1477 秒（24 分 37 秒）開始播放。影片標題與頻道名稱取自 YouTube。'
   },
   {
+    id: 'yt-luolong',
+    type: 'video',
+    title: '【民視異言堂｜鍘美開唱 母女傳戲】鍘美藝術節讓歌仔戲再被看見 跨越傳統與現代 母女檔攜手傳承戲曲創新',
+    author: '民視讚夯 Formosa TV Thumbs Up（YouTube 頻道）',
+    url: 'https://www.youtube.com/watch?v=JIpgolBWjFs',
+    accessDate: '2026-12-12',
+    license: 'YouTube 嵌入播放，影片著作權屬原頻道與演出者',
+    units: ['backstage'],
+    note: '放在「後台秘辛」頁最上方的專訪影片，從頭開始播放。'
+  },
+  {
     id: 'arte-lesson',
     type: 'text',
     title: '戲曲教案（一桌二椅與常用道具）',
